@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 2025 Leaderboard - PAX Melbourne 2025</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e10600;
+            --secondary-color: #15151e;
+            --tertiary-color: #ffffff;
+            --accent-color: #ff9500;
+            --bg-gradient: linear-gradient(135deg, #15151e 0%, #2a2a3e 100%);
+            --card-bg: rgba(21, 21, 30, 0.85);
+            --card-border: rgba(225, 6, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--tertiary-color);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(225, 6, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 149, 0, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .f1-logo {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 48px;
+            color: var(--primary-color);
+            letter-spacing: -2px;
+            text-shadow: 0 0 10px rgba(225, 6, 0, 0.5);
+        }
+
+        .pax-logo {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 24px;
+            color: var(--accent-color);
+            margin-left: 15px;
+        }
+
+        .event-info {
+            font-size: 18px;
+            color: var(--tertiary-color);
+            opacity: 0.9;
+        }
+
+        .admin-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: none;
+            color: rgba(255, 255, 255, 0.7);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: color 0.3s ease;
+        }
+
+        .admin-button:hover {
+            color: var(--tertiary-color);
+        }
+
+        .admin-button .material-icons {
+            font-size: 24px;
+        }
+
+        .input-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(21, 21, 30, 0.98);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .input-section.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .input-container {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .close-button {
+            background: none;
+            border: none;
+            color: var(--tertiary-color);
+            cursor: pointer;
+            font-size: 24px;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+        }
+
+        .close-button:hover {
+            color: var(--primary-color);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 0;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--tertiary-color);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px rgba(225, 6, 0, 0.3);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button:hover {
+            background: #c40500;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(225, 6, 0, 0.4);
+        }
+
+        button.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        button.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        button .material-icons {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .leaderboard-section {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            flex-grow: 1;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .leaderboard-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .leaderboard-title .material-icons {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .leaderboard-table th {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 18px;
+        }
+
+        .leaderboard-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 18px;
+        }
+
+        .leaderboard-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .leaderboard-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .position {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            color: var(--primary-color);
+            width: 60px;
+        }
+
+        .position.podium {
+            color: var(--accent-color);
+        }
+
+        .driver-name {
+            font-weight: 500;
+            font-size: 20px;
+        }
+
+        .lap-time {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 24px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            opacity: 0.7;
+        }
+
+        .empty-state .material-icons {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .empty-state p {
+            font-size: 20px;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification .material-icons {
+            margin-right: 10px;
+        }
+
+        .pattern-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: -1;
+        }
+
+        .top-three {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+
+        .podium-position {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            width: 30%;
+            position: relative;
+        }
+
+        .podium-position.first {
+            background: linear-gradient(135deg, rgba(255, 149, 0, 0.2) 0%, rgba(255, 149, 0, 0.05) 100%);
+            border: 1px solid rgba(255, 149, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        .podium-position.second {
+            background: linear-gradient(135deg, rgba(200, 200, 200, 0.2) 0%, rgba(200, 200, 200, 0.05) 100%);
+            border: 1px solid rgba(200, 200, 200, 0.3);
+        }
+
+        .podium-position.third {
+            background: linear-gradient(135deg, rgba(205, 127, 50, 0.2) 0%, rgba(205, 127, 50, 0.05) 100%);
+            border: 1px solid rgba(205, 127, 50, 0.3);
+        }
+
+        .podium-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .podium-position.first .podium-number {
+            color: var(--accent-color);
+        }
+
+        .podium-position.second .podium-number {
+            color: #c0c0c0;
+        }
+
+        .podium-position.third .podium-number {
+            color: #cd7f32;
+        }
+
+        .podium-driver {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .podium-time {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .rest-of-leaderboard {
+            margin-top: 30px;
+        }
+
+        .action-button {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            margin: 0 3px;
+        }
+
+        .action-button:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .delete-confirmation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .delete-confirmation.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .delete-confirmation-content {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .delete-confirmation-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .delete-confirmation-text {
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .delete-confirmation-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .edit-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .edit-dialog.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .edit-dialog-content {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .edit-dialog-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .manage-leaderboard {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 600px) {
+            .f1-logo {
+                font-size: 36px;
+            }
+            
+            .pax-logo {
+                font-size: 18px;
+            }
+            
+            .top-three {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .podium-position {
+                width: 100%;
+            }
+            
+            .podium-position.first {
+                transform: none;
+            }
+            
+            .leaderboard-table {
+                font-size: 14px;
+            }
+            
+            .position {
+                font-size: 20px;
+            }
+            
+            .lap-time {
+                font-size: 18px;
+            }
+            
+            .driver-name {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pattern-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="f1-logo">F1 2025</div>
+                <div class="pax-logo">PAX Melbourne</div>
+            </div>
+            <div class="event-info">Sim Racing Challenge</div>
+        </header>
+
+        <section class="leaderboard-section">
+            <h2 class="leaderboard-title">
+                <i class="material-icons">emoji_events</i>
+                Leaderboard
+            </h2>
+            <div id="leaderboardContent">
+                <div class="empty-state">
+                    <i class="material-icons">timer</i>
+                    <p>No lap times yet. Be the first to set a record!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <button class="admin-button" id="adminButton">
+        <i class="material-icons">settings</i>
+    </button>
+
+    <section class="input-section" id="inputSection">
+        <div class="input-container">
+            <h2 class="input-title">
+                <span>
+                    <i class="material-icons">speed</i>
+                    Admin Panel
+                </span>
+                <button class="close-button" id="closeButton">
+                    <i class="material-icons">close</i>
+                </button>
+            </h2>
+            
+            <div class="tabs">
+                <div class="tab active" id="addTab">Add Record</div>
+                <div class="tab" id="manageTab">Manage Records</div>
+            </div>
+            
+            <div class="tab-content active" id="addContent">
+                <form id="lapTimeForm">
+                    <div class="form-group">
+                        <label for="driverName">Driver Name</label>
+                        <input type="text" id="driverName" placeholder="Enter driver name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lapTime">Lap Time (mm:ss.ms)</label>
+                        <input type="text" id="lapTime" placeholder="e.g. 1:23.456" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit">
+                            <i class="material-icons">add_circle</i>
+                            Add Time
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="tab-content" id="manageContent">
+                <div class="manage-leaderboard" id="manageLeaderboard">
+                    <!-- Leaderboard with edit/delete options will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="delete-confirmation" id="deleteConfirmation">
+        <div class="delete-confirmation-content">
+            <h3 class="delete-confirmation-title">Delete Record</h3>
+            <p class="delete-confirmation-text">Are you sure you want to delete this record?</p>
+            <div class="delete-confirmation-buttons">
+                <button id="confirmDelete">
+                    <i class="material-icons">delete</i>
+                    Delete
+                </button>
+                <button id="cancelDelete" class="secondary">
+                    <i class="material-icons">cancel</i>
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="edit-dialog" id="editDialog">
+        <div class="edit-dialog-content">
+            <h3 class="edit-dialog-title">
+                <span>
+                    <i class="material-icons">edit</i>
+                    Edit Record
+                </span>
+                <button class="close-button" id="editCloseButton">
+                    <i class="material-icons">close</i>
+                </button>
+            </h3>
+            <form id="editForm">
+                <div class="form-group">
+                    <label for="editDriverName">Driver Name</label>
+                    <input type="text" id="editDriverName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editLapTime">Lap Time (mm:ss.ms)</label>
+                    <input type="text" id="editLapTime" required>
+                </div>
+                <div class="button-group">
+                    <button type="submit">
+                        <i class="material-icons">save</i>
+                        Save Changes
+                    </button>
+                    <button type="button" id="cancelEdit" class="secondary">
+                        <i class="material-icons">cancel</i>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <i class="material-icons">check_circle</i>
+        <span id="notificationText">Lap time added successfully!</span>
+    </div>
+
+    <script>
+        // Initialize the leaderboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if there's existing data, if not, add sample data
+            if (!localStorage.getItem('f1_2025_leaderboard')) {
+                initializeSampleData();
+            }
+            
+            loadLeaderboard();
+            
+            // Admin panel toggle
+            document.getElementById('adminButton').addEventListener('click', function() {
+                document.getElementById('inputSection').classList.add('active');
+                // Load the manage leaderboard when opening the admin panel
+                loadManageLeaderboard();
+            });
+            
+            document.getElementById('closeButton').addEventListener('click', function() {
+                document.getElementById('inputSection').classList.remove('active');
+            });
+            
+            // Tab switching
+            document.getElementById('addTab').addEventListener('click', function() {
+                switchTab('add');
+            });
+            
+            document.getElementById('manageTab').addEventListener('click', function() {
+                switchTab('manage');
+                loadManageLeaderboard();
+            });
+            
+            // Form submission
+            document.getElementById('lapTimeForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addLapTime();
+            });
+            
+            // Edit form submission
+            document.getElementById('editForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveEditedRecord();
+            });
+            
+            // Delete confirmation buttons
+            document.getElementById('confirmDelete').addEventListener('click', function() {
+                const recordId = this.getAttribute('data-record-id');
+                deleteRecord(recordId);
+                document.getElementById('deleteConfirmation').classList.remove('active');
+            });
+            
+            document.getElementById('cancelDelete').addEventListener('click', function() {
+                document.getElementById('deleteConfirmation').classList.remove('active');
+            });
+            
+            // Edit dialog buttons
+            document.getElementById('editCloseButton').addEventListener('click', function() {
+                document.getElementById('editDialog').classList.remove('active');
+            });
+            
+            document.getElementById('cancelEdit').addEventListener('click', function() {
+                document.getElementById('editDialog').classList.remove('active');
+            });
+        });
+
+        // Switch between tabs
+        function switchTab(tab) {
+            // Update tab active states
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            if (tab === 'add') {
+                document.getElementById('addTab').classList.add('active');
+                document.getElementById('addContent').classList.add('active');
+            } else if (tab === 'manage') {
+                document.getElementById('manageTab').classList.add('active');
+                document.getElementById('manageContent').classList.add('active');
+            }
+        }
+
+        // Initialize with sample data
+        function initializeSampleData() {
+            const sampleData = [
+                {
+                    id: Date.now() - 10000,
+                    driverName: "Max Verstappen",
+                    lapTime: "1:18.234",
+                    totalMilliseconds: 78234
+                },
+                {
+                    id: Date.now() - 8000,
+                    driverName: "Lewis Hamilton",
+                    lapTime: "1:18.567",
+                    totalMilliseconds: 78567
+                },
+                {
+                    id: Date.now() - 6000,
+                    driverName: "Charles Leclerc",
+                    lapTime: "1:18.891",
+                    totalMilliseconds: 78891
+                },
+                {
+                    id: Date.now() - 4000,
+                    driverName: "Lando Norris",
+                    lapTime: "1:19.123",
+                    totalMilliseconds: 79123
+                },
+                {
+                    id: Date.now() - 2000,
+                    driverName: "Sergio Perez",
+                    lapTime: "1:19.456",
+                    totalMilliseconds: 79456
+                }
+            ];
+            
+            localStorage.setItem('f1_2025_leaderboard', JSON.stringify(sampleData));
+        }
+
+        // Load leaderboard from local storage
+        function loadLeaderboard() {
+            const storedData = localStorage.getItem('f1_2025_leaderboard');
+            const leaderboardData = storedData ? JSON.parse(storedData) : [];
+            displayLeaderboard(leaderboardData);
+        }
+
+        // Load manage leaderboard (with edit/delete options)
+        function loadManageLeaderboard() {
+            const storedData = localStorage.getItem('f1_2025_leaderboard');
+            const leaderboardData = storedData ? JSON.parse(storedData) : [];
+            displayManageLeaderboard(leaderboardData);
+        }
+
+        // Save leaderboard to local storage
+        function saveLeaderboard(data) {
+            localStorage.setItem('f1_2025_leaderboard', JSON.stringify(data));
+        }
+
+        // Add a new lap time
+        function addLapTime() {
+            const driverName = document.getElementById('driverName').value.trim();
+            const lapTimeInput = document.getElementById('lapTime').value.trim();
+            
+            // Validate lap time format (mm:ss.ms)
+            const lapTimeRegex = /^\d{1,2}:\d{2}\.\d{3}$/;
+            if (!lapTimeRegex.test(lapTimeInput)) {
+                showNotification('Please enter a valid lap time (mm:ss.ms)', 'error');
+                return;
+            }
+            
+            // Parse lap time to milliseconds for sorting
+            const [minutes, secondsAndMs] = lapTimeInput.split(':');
+            const [seconds, milliseconds] = secondsAndMs.split('.');
+            const totalMilliseconds = parseInt(minutes) * 60000 + parseInt(seconds) * 1000 + parseInt(milliseconds);
+            
+            // Create new entry
+            const newEntry = {
+                id: Date.now(),
+                driverName,
+                lapTime: lapTimeInput,
+                totalMilliseconds
+            };
+            
+            // Get current leaderboard
+            const storedData = localStorage.getItem('f1_2025_leaderboard');
+            const leaderboardData = storedData ? JSON.parse(storedData) : [];
+            
+            // Add new entry
+            leaderboardData.push(newEntry);
+            
+            // Sort by lap time (fastest first)
+            leaderboardData.sort((a, b) => a.totalMilliseconds - b.totalMilliseconds);
+            
+            // Keep only top 10 entries
+            if (leaderboardData.length > 10) {
+                leaderboardData.length = 10;
+            }
+            
+            // Save and display
+            saveLeaderboard(leaderboardData);
+            displayLeaderboard(leaderboardData);
+            
+            // Reset form
+            document.getElementById('lapTimeForm').reset();
+            
+            // Show notification
+            showNotification('Lap time added successfully!');
+        }
+
+        // Display the leaderboard (public view)
+        function displayLeaderboard(data) {
+            const leaderboardContent = document.getElementById('leaderboardContent');
+            
+            if (data.length === 0) {
+                leaderboardContent.innerHTML = `
+                    <div class="empty-state">
+                        <i class="material-icons">timer</i>
+                        <p>No lap times yet. Be the first to set a record!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            
+            // Display top 3 in podium style if we have at least 3 entries
+            if (data.length >= 3) {
+                html += '<div class="top-three">';
+                
+                // First place
+                html += `
+                    <div class="podium-position first">
+                        <div class="podium-number">1</div>
+                        <div class="podium-driver">${data[0].driverName}</div>
+                        <div class="podium-time">${data[0].lapTime}</div>
+                    </div>
+                `;
+                
+                // Second place
+                html += `
+                    <div class="podium-position second">
+                        <div class="podium-number">2</div>
+                        <div class="podium-driver">${data[1].driverName}</div>
+                        <div class="podium-time">${data[1].lapTime}</div>
+                    </div>
+                `;
+                
+                // Third place
+                html += `
+                    <div class="podium-position third">
+                        <div class="podium-number">3</div>
+                        <div class="podium-driver">${data[2].driverName}</div>
+                        <div class="podium-time">${data[2].lapTime}</div>
+                    </div>
+                `;
+                
+                html += '</div>';
+                
+                // Display the rest of the leaderboard
+                html += '<div class="rest-of-leaderboard">';
+                html += `
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Driver</th>
+                                <th>Lap Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                // Start from position 4
+                for (let i = 3; i < data.length; i++) {
+                    const position = i + 1;
+                    
+                    html += `
+                        <tr>
+                            <td class="position">${position}</td>
+                            <td class="driver-name">${data[i].driverName}</td>
+                            <td class="lap-time">${data[i].lapTime}</td>
+                        </tr>
+                    `;
+                }
+                
+                html += `
+                        </tbody>
+                    </table>
+                </div>`;
+            } else {
+                // If less than 3 entries, use regular table format
+                html += `
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Driver</th>
+                                <th>Lap Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                data.forEach((entry, index) => {
+                    const position = index + 1;
+                    const positionClass = position <= 3 ? 'podium' : '';
+                    
+                    html += `
+                        <tr>
+                            <td class="position ${positionClass}">${position}</td>
+                            <td class="driver-name">${entry.driverName}</td>
+                            <td class="lap-time">${entry.lapTime}</td>
+                        </tr>
+                    `;
+                });
+                
+                html += `
+                        </tbody>
+                    </table>
+                `;
+            }
+            
+            leaderboardContent.innerHTML = html;
+        }
+
+        // Display the manage leaderboard (with edit/delete options)
+        function displayManageLeaderboard(data) {
+            const manageLeaderboard = document.getElementById('manageLeaderboard');
+            
+            if (data.length === 0) {
+                manageLeaderboard.innerHTML = `
+                    <div class="empty-state">
+                        <i class="material-icons">timer</i>
+                        <p>No lap times yet. Add some records to get started!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            
+            // Display top 3 in podium style if we have at least 3 entries
+            if (data.length >= 3) {
+                html += '<div class="top-three">';
+                
+                // First place
+                html += `
+                    <div class="podium-position first">
+                        <div class="podium-number">1</div>
+                        <div class="podium-driver">${data[0].driverName}</div>
+                        <div class="podium-time">${data[0].lapTime}</div>
+                        <div class="action-buttons">
+                            <button class="action-button" data-record-id="${data[0].id}" data-action="edit">
+                                <i class="material-icons">edit</i>
+                            </button>
+                            <button class="action-button" data-record-id="${data[0].id}" data-action="delete">
+                                <i class="material-icons">delete</i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // Second place
+                html += `
+                    <div class="podium-position second">
+                        <div class="podium-number">2</div>
+                        <div class="podium-driver">${data[1].driverName}</div>
+                        <div class="podium-time">${data[1].lapTime}</div>
+                        <div class="action-buttons">
+                            <button class="action-button" data-record-id="${data[1].id}" data-action="edit">
+                                <i class="material-icons">edit</i>
+                            </button>
+                            <button class="action-button" data-record-id="${data[1].id}" data-action="delete">
+                                <i class="material-icons">delete</i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // Third place
+                html += `
+                    <div class="podium-position third">
+                        <div class="podium-number">3</div>
+                        <div class="podium-driver">${data[2].driverName}</div>
+                        <div class="podium-time">${data[2].lapTime}</div>
+                        <div class="action-buttons">
+                            <button class="action-button" data-record-id="${data[2].id}" data-action="edit">
+                                <i class="material-icons">edit</i>
+                            </button>
+                            <button class="action-button" data-record-id="${data[2].id}" data-action="delete">
+                                <i class="material-icons">delete</i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                html += '</div>';
+                
+                // Display the rest of the leaderboard
+                html += '<div class="rest-of-leaderboard">';
+                html += `
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Driver</th>
+                                <th>Lap Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                // Start from position 4
+                for (let i = 3; i < data.length; i++) {
+                    const position = i + 1;
+                    
+                    html += `
+                        <tr>
+                            <td class="position">${position}</td>
+                            <td class="driver-name">${data[i].driverName}</td>
+                            <td class="lap-time">${data[i].lapTime}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-button" data-record-id="${data[i].id}" data-action="edit">
+                                        <i class="material-icons">edit</i>
+                                    </button>
+                                    <button class="action-button" data-record-id="${data[i].id}" data-action="delete">
+                                        <i class="material-icons">delete</i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }
+                
+                html += `
+                        </tbody>
+                    </table>
+                </div>`;
+            } else {
+                // If less than 3 entries, use regular table format
+                html += `
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Driver</th>
+                                <th>Lap Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                data.forEach((entry, index) => {
+                    const position = index + 1;
+                    const positionClass = position <= 3 ? 'podium' : '';
+                    
+                    html += `
+                        <tr>
+                            <td class="position ${positionClass}">${position}</td>
+                            <td class="driver-name">${entry.driverName}</td>
+                            <td class="lap-time">${entry.lapTime}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-button" data-record-id="${entry.id}" data-action="edit">
+                                        <i class="material-icons">edit</i>
+                                    </button>
+                                    <button class="action-button" data-record-id="${entry.id}" data-action="delete">
+                                        <i class="material-icons">delete</i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `
+                        </tbody>
+                    </table>
+                `;
+            }
+            
+            manageLeaderboard.innerHTML = html;
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.action-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const recordId = this.getAttribute('data-record-id');
+                    const action = this.getAttribute('data-action');
+                    
+                    if (action === 'delete') {
+                        showDeleteConfirmation(recordId);
+                    } else if (action === 'edit') {
+                        showEditDialog(recordId);
+                    }
+                });
+            });
+        }
+
+        // Show delete confirmation dialog
+        function showDeleteConfirmation(recordId) {
+            document.getElementById('confirmDelete').setAttribute('data-record-id', recordId);
+            document.getElementById('deleteConfirmation').classList.add('active');
+        }
+
+        // Show edit dialog
+        function showEditDialog(recordId) {
+            const storedData = localStorage.getItem('f1_2025_leaderboard');
+            const leaderboardData = storedData ? JSON.parse(storedData) : [];
+            
+            // Find the record to edit
+            const record = leaderboardData.find(entry => entry.id == recordId);
+            
+            if (record) {
+                // Populate the edit form with current values
+                document.getElementById('editDriverName').value = record.driverName;
+                document.getElementById('editLapTime').value = record.lapTime;
+                
+                // Store the record ID for later use
+                document.getElementById('editForm').setAttribute('data-record-id', recordId);
+                
+                // Show the edit dialog
+                document.getElementById('editDialog').classList.add('active');
+            }
+        }
+
+        // Save edited record
+        function saveEditedRecord() {
+            const recordId = document.getElementById('editForm').getAttribute('data-record-id');
+            const driverName = document.getElementById('editDriverName').value.trim();
+            const lapTimeInput = document.getElementById('editLapTime').value.trim();
+            
+            // Validate lap time format (mm:ss.ms)
+            const lapTimeRegex = /^\d{1,2}:\d{2}\.\d{3}$/;
+            if (!lapTimeRegex.test(lapTimeInput)) {
+                showNotification('Please enter a valid lap time (mm:ss.ms)', 'error');
+                return;
+            }
+            
+            // Parse lap time to milliseconds for sorting
+            const [minutes, secondsAndMs] = lapTimeInput.split(':');
+            const [seconds, milliseconds] = secondsAndMs.split('.');
+            const totalMilliseconds = parseInt(minutes) * 60000 + parseInt(seconds) * 1000 + parseInt(milliseconds);
+            
+            // Get current leaderboard
+            const storedData = localStorage.getItem('f1_2025_leaderboard');
+            const leaderboardData = storedData ? JSON.parse(storedData) : [];
+            
+            // Find and update the record
+            const recordIndex = leaderboardData.findIndex(entry => entry.id == recordId);
+            if (recordIndex !== -1) {
+                leaderboardData[recordIndex] = {
+                    id: parseInt(recordId),
+                    driverName,
+                    lapTime: lapTimeInput,
+                    totalMilliseconds
+                };
+                
+                // Sort by lap time (fastest first)
+                leaderboardData.sort((a, b) => a.totalMilliseconds - b.totalMilliseconds);
+                
+                // Save and display
+                saveLeaderboard(leaderboardData);
+                displayLeaderboard(leaderboardData);
+                
+                // Close the edit dialog
+                document.getElementById('editDialog').classList.remove('active');
+                
+                // Show notification
+                showNotification('Record updated successfully!');
+            }
+        }
+
+        // Delete a record
+        function deleteRecord(recordId) {
+            const storedData = localStorage.getItem('f1_2025_leaderboard');
+            const leaderboardData = storedData ? JSON.parse(storedData) : [];
+            
+            // Filter out the record to delete
+            const updatedData = leaderboardData.filter(entry => entry.id != recordId);
+            
+            // Save and display
+            saveLeaderboard(updatedData);
+            displayLeaderboard(updatedData);
+            
+            // Show notification
+            showNotification('Record deleted successfully!');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            
+            if (type === 'error') {
+                notification.style.background = '#e10600';
+            } else {
+                notification.style.background = '#4CAF50';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
